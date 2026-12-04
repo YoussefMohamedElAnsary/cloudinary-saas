@@ -1,0 +1,20 @@
+version: '3'
+services:
+  db:
+    image: postgres:17
+    restart: always
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: cloudinary
+      POSTGRES_PASSWORD: cloudinary123
+      POSTGRES_DB: cloudinary
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+volumes:
+  db-data:
