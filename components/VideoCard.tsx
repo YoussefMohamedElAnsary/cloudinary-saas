@@ -43,6 +43,7 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
             src: publicId,
             width: 400,
             height: 225,
+            format: 'mp4',
             rawTransformations: ["e_preview:duration_5:max_seg_9:min_seg_dur_1"],
         })
     }, [])
@@ -77,8 +78,8 @@ const VideoCard: React.FC<VideoCardProps> = ({ video, onDownload }) => {
           <figure className="aspect-video relative">
             {isHovered ? (
               previewError ? (
-                <div className="w-full h-full flex items-center justify-center bg-gray-200">
-                  <p className="text-red-500">Preview not available</p>
+                <div className="flex h-full w-full items-center justify-center bg-base-300">
+                  <p className="text-error">Preview not available</p>
                 </div>
               ) : (
                 <video

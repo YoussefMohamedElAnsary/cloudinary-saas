@@ -41,7 +41,7 @@ function VideoUpload() {
   return (
     <div className="container mx-auto p-4">
           <h1 className="text-2xl font-bold mb-4">Upload Video</h1>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="card space-y-4 border border-base-300 bg-base-100 p-5 shadow-xl shadow-black/20 sm:p-8">
             <div>
               <label className="label">
                 <span className="label-text">Title</span>

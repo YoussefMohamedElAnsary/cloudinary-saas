@@ -11,6 +11,7 @@ import {
   Share2Icon,
   UploadIcon,
   ImageIcon,
+  SparklesIcon,
 } from "lucide-react";
 
 const sidebarItems = [
@@ -39,7 +40,7 @@ export default function AppLayout({
   };
 
   return (
-    <div className="drawer lg:drawer-open">
+    <div className="app-shell drawer lg:drawer-open">
       <input
         id="sidebar-drawer"
         type="checkbox"
@@ -47,23 +48,26 @@ export default function AppLayout({
         checked={sidebarOpen}
         onChange={() => setSidebarOpen(!sidebarOpen)}
       />
-      <div className="drawer-content flex flex-col">
-        {/* Navbar */}
-        <header className="w-full bg-base-200">
-          <div className="navbar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="drawer-content flex min-h-screen flex-col">
+        <header className="app-header sticky top-0 z-30 w-full">
+          <div className="navbar mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="flex-none lg:hidden">
               <label
                 htmlFor="sidebar-drawer"
-                className="btn btn-square btn-ghost drawer-button"
+                className="btn btn-square btn-ghost drawer-button text-base-content"
+                aria-label="Open navigation menu"
               >
                 <MenuIcon />
               </label>
             </div>
             <div className="flex-1">
               <Link href="/" onClick={handleLogoClick}>
-                <div className="btn btn-ghost normal-case text-2xl font-bold tracking-tight cursor-pointer">
-                  Cloudinary Showcase
-                </div>
+                <span className="flex items-center gap-3 text-base font-semibold tracking-tight text-base-content sm:text-lg">
+                  <span className="grid size-9 place-items-center rounded-xl bg-primary/15 text-primary">
+                    <SparklesIcon className="size-5" />
+                  </span>
+                  Frameflow
+                </span>
               </Link>
             </div>
             <div className="flex-none flex items-center space-x-4">
@@ -79,7 +83,7 @@ export default function AppLayout({
                       />
                     </div>
                   </div>
-                  <span className="text-sm truncate max-w-xs lg:max-w-md">
+                  <span className="hidden max-w-xs truncate text-sm text-base-content/70 sm:inline lg:max-w-md">
                     {user.username || user.emailAddresses[0].emailAddress}
                   </span>
                   <button
@@ -93,32 +97,37 @@ export default function AppLayout({
             </div>
           </div>
         </header>
-        {/* Page content */}
         <main className="flex-grow">
-          <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 my-8">
+          <div className="mx-auto my-8 w-full max-w-7xl px-4 sm:px-6 lg:px-8">
             {children}
           </div>
         </main>
       </div>
       <div className="drawer-side">
         <label htmlFor="sidebar-drawer" className="drawer-overlay"></label>
-        <aside className="bg-base-200 w-64 h-full flex flex-col">
-          <div className="flex items-center justify-center py-4">
-            <ImageIcon className="w-10 h-10 text-primary" />
+        <aside className="app-sidebar flex h-full w-64 flex-col">
+          <div className="flex items-center gap-3 px-6 py-7">
+            <span className="grid size-10 place-items-center rounded-xl bg-primary/15">
+              <ImageIcon className="size-5 text-primary" />
+            </span>
+            <div>
+              <p className="text-sm font-semibold">Media workspace</p>
+              <p className="text-xs text-base-content/45">Your creative hub</p>
+            </div>
           </div>
-          <ul className="menu p-4 w-full text-base-content flex-grow">
+          <ul className="menu w-full flex-grow gap-1 px-3 text-sm text-base-content/65">
             {sidebarItems.map((item) => (
-              <li key={item.href} className="mb-2">
+              <li key={item.href}>
                 <Link
                   href={item.href}
-                  className={`flex items-center space-x-4 px-4 py-2 rounded-lg ${
+                  className={`flex items-center gap-3 rounded-xl px-4 py-3 transition-colors ${
                     pathname === item.href
-                      ? "bg-primary text-white"
-                      : "hover:bg-base-300"
+                      ? "border border-primary/15 bg-primary/10 text-primary"
+                      : "hover:bg-white/[0.04] hover:text-base-content"
                   }`}
                   onClick={() => setSidebarOpen(false)}
                 >
-                  <item.icon className="w-6 h-6" />
+                  <item.icon className="size-5" />
                   <span>{item.label}</span>
                 </Link>
               </li>
@@ -128,7 +137,7 @@ export default function AppLayout({
             <div className="p-4">
               <button
                 onClick={handleSignOut}
-                className="btn btn-outline btn-error w-full"
+                className="btn btn-outline btn-error w-full rounded-xl"
               >
                 <LogOutIcon className="mr-2 h-5 w-5" />
                 Sign Out

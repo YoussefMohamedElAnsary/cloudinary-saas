@@ -76,8 +76,8 @@ export default function SocialShare() {
             Social Media Image Creator
           </h1>
 
-          <div className="card">
-            <div className="card-body">
+          <div className="card border border-base-300 bg-base-100 shadow-xl shadow-black/20">
+            <div className="card-body p-5 sm:p-8">
               <h2 className="card-title mb-4">Upload an Image</h2>
               <div className="form-control">
                 <label className="label">
